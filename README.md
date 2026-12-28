@@ -5,7 +5,7 @@ Laboratório educacional desenvolvido durante a formação **Security Specialist
 ## Ambiente e escopo
 
 - Python 3 e biblioteca `pyaes`.
-- Máquina virtual Kali Linux isolada, com ambiente virtual Python (`venv-ransomware`).
+- Máquina virtual Kali Linux, com ambiente virtual Python (`venv-ransomware`).
 - Experimento restrito a arquivos de texto fictícios e descartáveis.
 
 ## Comandos utilizados
@@ -25,6 +25,7 @@ Laboratório educacional desenvolvido durante a formação **Security Specialist
 ### 1. Criptografia
 
 O experimento gerou o arquivo `original-file.txt.ransomwaretroll`, cujo conteúdo deixou de ser legível como texto.
+
 <img width="1232" height="156" alt="Evidência da primeira etapa do experimento" src="https://github.com/user-attachments/assets/5029c3a2-f233-458f-a3b2-d0989719df70" />
 
 <img width="1245" height="172" alt="Registro do conteúdo original do arquivo de teste" src="https://github.com/user-attachments/assets/2dc49119-a8e2-4055-843f-4b12aa470394" />
@@ -44,8 +45,6 @@ A recuperação gerou o arquivo [`decrypted-file.txt`](decrypted-file.txt), cujo
 O exercício demonstra como a criptografia pode comprometer a disponibilidade da informação e reforça a importância de backups, isolamento de ambientes e testes de recuperação.
 
 ## Boas práticas de segurança
-
-O script de criptografia foi mantido fora do repositório público para evitar a distribuição de código com potencial de uso indevido, preservando o caráter educacional do laboratório e o foco na recuperação de dados.
 
 A chave de descriptografia foi definida diretamente no código (*hardcoded*) exclusivamente para fins didáticos. Em projetos profissionais, chaves não devem ser versionadas: em desenvolvimento local, podem ser mantidas em um arquivo `.env` excluído pelo `.gitignore`; em produção, recomenda-se um gerenciador de segredos ou serviço de gerenciamento de chaves (KMS).
 
