@@ -1,68 +1,51 @@
-# ransomware-lab
-Projeto educacional desenvolvido em Python para compreender, na prática, os processos de criptografia e descriptografia de arquivos, simulando o funcionamento de um ransomware em ambiente controlado.
+# Ransomware Lab
+
+Laboratório educacional desenvolvido durante a formação **Security Specialist da DIO** para estudar o impacto da criptografia de arquivos na disponibilidade dos dados e o processo de recuperação por descriptografia.
+
+## Ambiente e escopo
+
+- Python 3 e biblioteca `pyaes`.
+- Máquina virtual Kali Linux isolada, com ambiente virtual Python (`venv-ransomware`).
+- Experimento restrito a arquivos de texto fictícios e descartáveis.
 
 ## Comandos utilizados
 
-Os comandos abaixo registram as atividades realizadas durante o exercício didático em uma máquina virtual Kali Linux isolada, com arquivos descartáveis.
-
 | Comando | Finalidade |
 | --- | --- |
-| `python3 --version` | Identificar a versão do interpretador Python. |
-| `python3 -m pip --version` | Verificar a disponibilidade do gerenciador de pacotes. |
-| `python3 -m pip show pyaes` | Verificar a disponibilidade da dependência no ambiente Python. |
-| `python3 -m py_compile encrypter.py` | Verificar a sintaxe do script sem executar suas instruções. |
-| `python3 encrypter.py` | Execução registrada do script de criptografia no laboratório. |
-| `ls` | Listar os arquivos presentes no diretório após o experimento. |
-| `nano original-file.txt.ransomwaretroll` | Abrir o arquivo resultante para inspeção. |
+| `python3 --version` | Verificar a versão do Python. |
+| `python3 -m pip --version` | Verificar o gerenciador de pacotes. |
+| `python3 -m pip show pyaes` | Verificar a dependência. |
+| `python3 -m py_compile encrypter.py` | Validar a sintaxe do script local. |
+| `ls` | Inspecionar os arquivos do laboratório. |
+| `nano original-file.txt.ransomwaretroll` | Inspecionar o conteúdo cifrado. |
+| `python3 decrypter.py` | Recuperar o arquivo de teste. |
 
-## Resultado obtido
+## Resultados
 
-O experimento de criptografia foi realizado no diretório `~/lab-ransomware`, com o ambiente virtual Python `venv-ransomware` ativo.
+### 1. Criptografia
 
-O arquivo de teste original continha a frase:
+O experimento gerou o arquivo `original-file.txt.ransomwaretroll`, cujo conteúdo deixou de ser legível como texto. O arquivo original não constava na listagem posterior.
 
-> Este arquivo pode ser lido por qualquer pessoa.
+<img width="1232" height="156" alt="Evidência da primeira etapa do experimento" src="https://github.com/user-attachments/assets/5029c3a2-f233-458f-a3b2-d0989719df70" />
 
-Após a execução registrada em **28/12/2026**, a listagem do diretório apresentou:
+<img width="1245" height="172" alt="Registro do conteúdo original do arquivo de teste" src="https://github.com/user-attachments/assets/2dc49119-a8e2-4055-843f-4b12aa470394" />
 
-```text
-encrypter.py
-original-file.txt.ransomwaretroll
-```
+<img width="727" height="204" alt="Listagem do laboratório após a criptografia" src="https://github.com/user-attachments/assets/0f0ccb82-db62-4719-82df-851a00392259" />
 
-A evidência do terminal indica que:
+### 2. Descriptografia
 
-- O script terminou sem exibir mensagens de erro.
-- O arquivo com a extensão `.ransomwaretroll` foi gerado.
-- O arquivo original, `original-file.txt`, não apareceu na listagem subsequente.
-- O arquivo resultante foi aberto no editor Nano para inspeção.
+A recuperação gerou o arquivo [`decrypted-file.txt`](decrypted-file.txt), cujo texto corresponde ao conteúdo original registrado. O arquivo cifrado foi preservado.
 
-Durante a inspeção no **GNU nano 9.3**, o conteúdo de `original-file.txt.ransomwaretroll` exibiu uma sequência de caracteres binários e não legíveis (incluindo símbolos como `♦`, `^Z`, `ñ`, `ø`, `^F`, `¥`, `^H`, `^Q`, `^Y`, `Z2s`, `{?-B>`, `^N`, `^P`, `^E`, `^Co` e trechos como `GaU` e `FP‰%cO-eTh`), confirmando visualmente que o texto original foi substituído por dados cifrados. Após a saída do editor, o terminal retornou ao prompt de comando `$` sem mensagens adicionais.
+![Evidência da descriptografia e dos arquivos resultantes](docs/evidencias/descriptografia.webp)
 
-<img width="1232" height="156" alt="image" src="https://github.com/user-attachments/assets/5029c3a2-f233-458f-a3b2-d0989719df70" />
+**Validação:** a recuperação textual foi confirmada; não foi realizada comparação de integridade por hash.
 
-## Resultado obtido
+## Conclusão
 
-O experimento de criptografia foi realizado no diretório `~/lab-ransomware`, com o ambiente virtual Python `venv-ransomware` ativo.
+O exercício demonstra como a criptografia pode comprometer a disponibilidade da informação e reforça a importância de backups, isolamento de ambientes e testes de recuperação.
 
-O arquivo de teste original continha a frase:
+O script de criptografia utilizado no laboratório não integra este repositório.
 
-> Este projeto é exclusivametne didático para aatividade prática da formação security specialist da DIO!
+**Referência:** [Desafio de cibersegurança da DIO](https://github.com/cassiano-dio/cibersecurity-desafio-ransomware).
 
-<img width="1245" height="172" alt="image" src="https://github.com/user-attachments/assets/2dc49119-a8e2-4055-843f-4b12aa470394" />
-
-
-Após a execução registrada em **28/12/2026**, a listagem do diretório apresentou:
-
-<img width="727" height="204" alt="image" src="https://github.com/user-attachments/assets/0f0ccb82-db62-4719-82df-851a00392259" />
-
-A evidência do terminal indica que:
-
-- O script terminou sem exibir mensagens de erro.
-- O arquivo com a extensão `.ransomwaretroll` foi gerado.
-- O arquivo original, `original-file.txt`, não apareceu na listagem subsequente.
-- O arquivo resultante foi aberto no editor Nano para inspeção.
-
-A extensão do arquivo e sua presença no diretório, isoladamente, não comprovam a integridade da criptografia ou a possibilidade de recuperar os dados. A validação da descriptografia permanece pendente nesta etapa.
-
-**Escopo:** exercício educacional restrito a arquivos fictícios e descartáveis em ambiente controlado.
+**Licença:** [MIT](LICENSE).
