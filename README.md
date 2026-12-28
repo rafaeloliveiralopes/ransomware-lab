@@ -43,7 +43,13 @@ A recuperação gerou o arquivo [`decrypted-file.txt`](decrypted-file.txt), cujo
 
 O exercício demonstra como a criptografia pode comprometer a disponibilidade da informação e reforça a importância de backups, isolamento de ambientes e testes de recuperação.
 
-O script de criptografia utilizado no laboratório não integra este repositório.
+## Boas práticas de segurança
+
+O script de criptografia foi mantido fora do repositório público para evitar a distribuição de código com potencial de uso indevido, preservando o caráter educacional do laboratório e o foco na recuperação de dados.
+
+A chave de descriptografia foi definida diretamente no código (*hardcoded*) exclusivamente para fins didáticos. Em projetos profissionais, chaves não devem ser versionadas: em desenvolvimento local, podem ser mantidas em um arquivo `.env` excluído pelo `.gitignore`; em produção, recomenda-se um gerenciador de segredos ou serviço de gerenciamento de chaves (KMS).
+
+**Referência de segurança:** [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).
 
 **Referência:** [Desafio de cibersegurança da DIO](https://github.com/cassiano-dio/cibersecurity-desafio-ransomware).
 
