@@ -1,4 +1,4 @@
-# ransomware-analysis-lab
+# ransomware-lab
 Projeto educacional desenvolvido em Python para compreender, na prática, os processos de criptografia e descriptografia de arquivos, simulando o funcionamento de um ransomware em ambiente controlado.
 
 ## Comandos utilizados
@@ -29,6 +29,32 @@ Após a execução registrada em **28/12/2026**, a listagem do diretório aprese
 encrypter.py
 original-file.txt.ransomwaretroll
 ```
+
+A evidência do terminal indica que:
+
+- O script terminou sem exibir mensagens de erro.
+- O arquivo com a extensão `.ransomwaretroll` foi gerado.
+- O arquivo original, `original-file.txt`, não apareceu na listagem subsequente.
+- O arquivo resultante foi aberto no editor Nano para inspeção.
+
+Durante a inspeção no **GNU nano 9.3**, o conteúdo de `original-file.txt.ransomwaretroll` exibiu uma sequência de caracteres binários e não legíveis (incluindo símbolos como `♦`, `^Z`, `ñ`, `ø`, `^F`, `¥`, `^H`, `^Q`, `^Y`, `Z2s`, `{?-B>`, `^N`, `^P`, `^E`, `^Co` e trechos como `GaU` e `FP‰%cO-eTh`), confirmando visualmente que o texto original foi substituído por dados cifrados. Após a saída do editor, o terminal retornou ao prompt de comando `$` sem mensagens adicionais.
+
+<img width="1232" height="156" alt="image" src="https://github.com/user-attachments/assets/5029c3a2-f233-458f-a3b2-d0989719df70" />
+
+## Resultado obtido
+
+O experimento de criptografia foi realizado no diretório `~/lab-ransomware`, com o ambiente virtual Python `venv-ransomware` ativo.
+
+O arquivo de teste original continha a frase:
+
+> Este projeto é exclusivametne didático para aatividade prática da formação security specialist da DIO!
+
+<img width="1245" height="172" alt="image" src="https://github.com/user-attachments/assets/2dc49119-a8e2-4055-843f-4b12aa470394" />
+
+
+Após a execução registrada em **28/12/2026**, a listagem do diretório apresentou:
+
+<img width="727" height="204" alt="image" src="https://github.com/user-attachments/assets/0f0ccb82-db62-4719-82df-851a00392259" />
 
 A evidência do terminal indica que:
 
