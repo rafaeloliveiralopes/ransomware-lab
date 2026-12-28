@@ -1,7 +1,0 @@
-97 c3 e7 db 47 61 55 1a ef ba 36 db e7 17 70 6f
-86 d6 00 06 00 a3 06 50 b5 be 25 63 4f 2d 65 54
-68 92 28 53 5b 84 9f 31 3e ea 2e b4 e3 d8 78 e7
-1d 76 a8 08 f3 0c a6 fd d9 af 11 19 1a 32 d2 73
-2c 7b 3f 2d 42 ad fe 3e cd 81 f6 c6 38 9d d3 3c
-f3 4e 45 10 ba d3 23 45 22 03 6f e2 41 74 61 ef
-68 6a d0 50 59 ad 5e e7 83 e3 b3 10
