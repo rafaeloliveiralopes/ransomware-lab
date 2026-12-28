@@ -24,8 +24,7 @@ Laboratório educacional desenvolvido durante a formação **Security Specialist
 
 ### 1. Criptografia
 
-O experimento gerou o arquivo `original-file.txt.ransomwaretroll`, cujo conteúdo deixou de ser legível como texto. O arquivo original não constava na listagem posterior.
-
+O experimento gerou o arquivo `original-file.txt.ransomwaretroll`, cujo conteúdo deixou de ser legível como texto.
 <img width="1232" height="156" alt="Evidência da primeira etapa do experimento" src="https://github.com/user-attachments/assets/5029c3a2-f233-458f-a3b2-d0989719df70" />
 
 <img width="1245" height="172" alt="Registro do conteúdo original do arquivo de teste" src="https://github.com/user-attachments/assets/2dc49119-a8e2-4055-843f-4b12aa470394" />
